@@ -7,11 +7,11 @@ vim.pack.add({
 
 vim.pack.add({ "https://github.com/WillEhrendreich/datastar.nvim" })
 require("datastar").setup({
-    diagnostics = true,            -- inline error/warning diagnostics
-    hover = true,                  -- K for hover docs
-    goto_definition = true,        -- gd for signal navigation
+    diagnostics = true,              -- inline error/warning diagnostics
+    hover = true,                    -- K for hover docs
+    goto_definition = true,          -- gd for signal navigation
     filetypes = { "html", "templ" }, -- activate for these filetypes; add "templ" if using Templ
-    version = nil,                 -- filter features by Datastar version
+    version = nil,                   -- filter features by Datastar version
 })
 
 vim.g.lolo_blink_loaded = false
@@ -24,10 +24,11 @@ local function load_blink()
     require("blink.cmp").setup({
         completion = {
             documentation = {
-                auto_show = true,
+                auto_show = false,
             },
             menu = {
                 -- TODO: fix transparency on completion menu
+                auto_show = false,
                 winblend = 0,
                 draw = {
                     components = {
@@ -62,7 +63,7 @@ local function load_blink()
             },
             accept = {
                 auto_brackets = {
-                    enabled = true,
+                    enabled = false,
                 },
             },
             list = {
@@ -81,8 +82,8 @@ local function load_blink()
             ["<CR>"] = { "accept", "fallback" },
             ["<C-y>"] = { "select_and_accept" },
 
-            ["<C-j>"] = { "select_next", "fallback" },
-            ["<C-k>"] = { "select_prev", "fallback" },
+            ["<C-j>"] = { "show", "select_next", "fallback" },
+            ["<C-k>"] = { "show", "select_prev", "fallback" },
 
             ["<C-b>"] = { "scroll_documentation_up", "fallback" },
             ["<C-f>"] = { "scroll_documentation_down", "fallback" },
