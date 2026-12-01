@@ -83,7 +83,7 @@ local function load_blink()
             ["<C-y>"] = { "select_and_accept" },
 
             ["<C-j>"] = { "show", "select_next", "fallback" },
-            ["<C-k>"] = { "show", "select_prev", "fallback" },
+            ["<C-k>"] = { "select_prev", "fallback" },
 
             ["<C-b>"] = { "scroll_documentation_up", "fallback" },
             ["<C-f>"] = { "scroll_documentation_down", "fallback" },
