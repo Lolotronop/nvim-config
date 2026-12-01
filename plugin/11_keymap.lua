@@ -5,6 +5,10 @@ vim.keymap.set("i", "jK", "<Esc>", { desc = "Faster exit" })
 vim.keymap.set("i", "JK", "<Esc>", { desc = "Faster exit" })
 vim.keymap.set("n", "<Esc>", "<cmd>nohlsearch<CR>")
 
+
+vim.keymap.set({ "n", "v" }, "<C-u>", "<C-u>zz", { desc = "Centered half page up" })
+vim.keymap.set({ "n", "v" }, "<C-d>", "<C-d>zz", { desc = "Centered half page down" })
+
 vim.keymap.set({ "n", "v" }, "<leader>p", '"+p', { desc = "Paste from clipboard" })
 vim.keymap.set({ "n", "v" }, "<leader>y", '"+y', { desc = "Copy to clipboard" })
 
