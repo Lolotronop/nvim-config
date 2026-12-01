@@ -10,6 +10,23 @@ local opts = {
     notifier = { enabled = true, margin = { right = math.floor(vim.api.nvim_win_get_width(0)) - 9 } },
     quickfile = { enabled = true },
     statuscolumn = { enabled = true },
+    terminal = {
+        win = {
+            wo = {
+                winhighlight = table.concat({
+                    "Normal:Normal",
+                    "NormalNC:Normal",
+                    "NormalFloat:Normal",
+                    "WinBar:SnacksWinBar",
+                    "WinBarNC:SnacksWinBarNC",
+                    "FloatTitle:SnacksTitle",
+                    "FloatFooter:SnacksFooter",
+                    "WinSeparator:SnacksWinSeparator",
+                }, ","),
+                winblend = 0,
+            },
+        },
+    },
     words = { enabled = true },
     picker = {
         enabled = true,
@@ -100,18 +117,18 @@ vim.keymap.set("n", "cs", Snacks.picker.spelling)
 
 vim.keymap.set("n", "<leader>l", function()
     Snacks.lazygit.open({
-        theme = {
-            [241] = { fg = "Special" },
-            activeBorderColor = { fg = "MiniStatuslineModeNormal", bold = true },
-            cherryPickedCommitBgColor = { fg = "Identifier" },
-            cherryPickedCommitFgColor = { fg = "Function" },
-            defaultFgColor = { fg = "Normal" },
-            inactiveBorderColor = { fg = "FloatBorder" },
-            optionsTextColor = { fg = "Function" },
-            searchingActiveBorderColor = { fg = "MatchParen", bold = true },
-            selectedLineBgColor = { bg = "Visual" }, -- set to `default` to have no background colour
-            unstagedChangesColor = { fg = "DiagnosticError" },
-        },
+        -- theme = {
+        --     [241] = { fg = "Special" },
+        --     activeBorderColor = { fg = "MiniStatuslineModeNormal", bold = true },
+        --     cherryPickedCommitBgColor = { fg = "Identifier" },
+        --     cherryPickedCommitFgColor = { fg = "Function" },
+        --     defaultFgColor = { fg = "Normal" },
+        --     inactiveBorderColor = { fg = "FloatBorder" },
+        --     optionsTextColor = { fg = "Function" },
+        --     searchingActiveBorderColor = { fg = "MatchParen", bold = true },
+        --     selectedLineBgColor = { bg = "Visual" }, -- set to `default` to have no background colour
+        --     unstagedChangesColor = { fg = "DiagnosticError" },
+        -- },
     })
 end, { desc = "[L]azyGit" })
 
