@@ -23,6 +23,11 @@ local function load_blink()
 
     require("blink.cmp").setup({
         completion = {
+            ghost_text = {
+                enabled = true,
+                show_without_menu = true,
+                show_with_menu = false,
+            },
             documentation = {
                 auto_show = false,
             },
@@ -79,6 +84,7 @@ local function load_blink()
             ["<C-space>"] = { "show", "show_documentation", "hide_documentation" },
             ["<C-p>"] = { "show", "show_documentation", "hide_documentation" },
             ["<C-e>"] = { "hide" },
+            -- ["<CR>"] = { function(cmp) return cmp.is_menu_visible() and cmp.accept() end, "fallback" },
             ["<CR>"] = { "accept", "fallback" },
             ["<C-y>"] = { "select_and_accept" },
 
@@ -88,7 +94,7 @@ local function load_blink()
             ["<C-b>"] = { "scroll_documentation_up", "fallback" },
             ["<C-f>"] = { "scroll_documentation_down", "fallback" },
 
-            ["<C-l>"] = { "snippet_forward", "fallback" },
+            ["<C-l>"] = { "accept", "snippet_forward", "fallback" },
             ["<C-h>"] = { "snippet_backward", "fallback" },
         },
 
@@ -148,27 +154,3 @@ vim.api.nvim_create_autocmd("InsertEnter", {
     once = true,
     callback = load_blink,
 })
-
--- vim.api.nvim_create_autocmd("CmdlineEnter", {
--- 	group = blink_group,
--- 	once = true,
--- 	callback = load_blink,
--- })
-
--- OR build from source
--- local function build_blink(params)
---   vim.notify('Building blink.cmp', vim.log.levels.INFO)
---   local obj = vim.system({ 'cargo', 'build', '--release' }, { cwd = params.path }):wait()
---   if obj.code == 0 then
---     vim.notify('Building blink.cmp done', vim.log.levels.INFO)
---   else
---     vim.notify('Building blink.cmp failed', vim.log.levels.ERROR)
---   end
--- end
-
--- vim.api.nvim_create_autocmd('PackChanged', { callback = function(ev)
--- 	local name, kind = ev.data.spec.name, ev.data.kind
--- 	if name == 'blink.cmp' and kind == 'update' then
--- 		if not ev.data.active then vim.cmd.packadd('') end
--- 	end
--- end })
