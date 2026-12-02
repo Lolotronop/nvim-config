@@ -35,6 +35,15 @@ end
 vim.api.nvim_create_user_command("HandmadeToggleBackground", function()
     vim.g.handmade_color_transparent = not vim.g.handmade_color_transparent
     apply_theme()
-end, { desc = "Toggle Handmade between charcoal and black (80% opacity in Neovide)" })
+end, { desc = "Toggle Handmade between charcoal and the terminal background (80% opacity in Neovide)" })
+
+vim.api.nvim_create_user_command("HandmadeLighten", function(opts)
+    local amount = opts.args == "" and 0 or tonumber(opts.args)
+    if not amount or not (amount >= 0 and amount < math.huge) then
+        error("HandmadeLighten expects a non-negative number", 0)
+    end
+    vim.g.handmade_lighten = amount
+    apply_theme()
+end, { nargs = "?", desc = "Set Handmade's Oklab lightness boost (default: 0)" })
 
 apply_theme()
