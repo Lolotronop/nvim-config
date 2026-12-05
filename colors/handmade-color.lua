@@ -80,8 +80,8 @@ do
     local c = {
         -- Black and gray
         black = "#000000",
-        black_soft = "#0C0C0C", -- bg (opaque)
-        gray_dark = "#121212", -- panel
+        black_soft = "#0C0C0C",  -- bg (opaque)
+        gray_dark = "#121212",   -- panel
         gray = "#686868",
         gray_bright = "#7F7F7F", -- comment
 
@@ -97,17 +97,17 @@ do
 
         -- Red and orange
         red_dark = "#321D1D",
-        red = "#E64D4D", -- delete
-        red_light = "#E67D74", -- modifier
-        orange_dark = "#703419", -- selection
+        red = "#E64D4D",           -- delete
+        red_light = "#E67D74",     -- modifier
+        orange_dark = "#703419",   -- selection
         orange = "#CC5735",
         orange_bright = "#FFAD34", -- warning
-        peach_dark = "#E0AD82", -- macro (legacy, no active highlight)
+        peach_dark = "#E0AD82",    -- macro (legacy, no active highlight)
         peach = "#DAB98F",
 
         -- Yellow and gold
-        gold_darker = "#AC7B0B", -- ochre
-        gold_dark = "#B8860B", -- keyword
+        gold_darker = "#AC7B0B",  -- ochre
+        gold_dark = "#B8860B",    -- keyword
         gold = "#D8A51D",
         yellow_light = "#E4D97D", -- info
 
@@ -126,7 +126,7 @@ do
         blue_bright = "#87A6C9",
         blue_light = "#BFC9DB", -- field
         purple = "#AB7298",
-        pink = "#D699B5", -- number
+        pink = "#D699B5",       -- number
     }
 
     local bg = c.black_soft
@@ -149,7 +149,7 @@ do
         FloatBorder = { fg = c.brown_muted, bg = c.gray_dark },
         WinSeparator = { fg = c.brown_muted },
         CursorLine = { bg = c.gray_dark },
-        LineNr = { fg = c.gray_bright },
+        LineNr = { fg = c.gray },
         CursorLineNr = { fg = c.gold_dark, bold = true },
         NonText = { fg = c.brown_muted },
         Visual = { fg = c.tan_bright, bg = c.orange_dark },
@@ -187,7 +187,7 @@ do
         HandmadeBuiltinVariable = { fg = c.teal },
         HandmadePrimitive = { fg = c.gold_darker },
         DiagnosticError = { fg = c.red },
-        DiagnosticWarn = { fg = c.orange_bright },
+        DiagnosticWarn = { fg = c.gold_dark },
         DiagnosticInfo = { fg = c.yellow_light },
         DiagnosticHint = { fg = c.blue_gray },
         DiagnosticOk = { fg = c.green },

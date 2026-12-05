@@ -6,20 +6,29 @@ if vim.g.neovide then
         vim.api.nvim_get_hl(0, { id = vim.api.nvim_get_hl_id_by_name("Normal") }).bg
     )
 
-    vim.o.guifont = "IosevkaTerm Nerd Font:h14"
+
+    if jit.os == "Linux" then
+        -- TODO: get a perfect fractional size for the laptop
+    end
+
+    if jit.os == "Windows" then
+        vim.o.guifont = "IosevkaTerm Nerd Font:h13.44"
+    end
+
     -- unfortunately, this does not actually fix anything if the glyphs are misaligned
     -- by more than ~half its height. so it is what it is with the padding top
-    vim.g.neovide_fill_bottom_background = true
-    -- TODO: figure out a way to do this across mathines
-    vim.g.neovide_padding_top = 23
+    vim.g.neovide_fill_bottom_background = false
+
+    vim.g.neovide_padding_top = 0
     vim.g.neovide_padding_bottom = 0
     vim.g.neovide_padding_right = 0
     vim.g.neovide_padding_left = 0
-    vim.g.neovide_scroll_animation_length = 0.08
-    vim.g.neovide_cursor_animation_length = 0.08
+
+    vim.g.neovide_scroll_animation_length = 0.06
+    vim.g.neovide_cursor_animation_length = 0.06
     vim.g.neovide_scroll_animation_far_lines = 1
     -- vim.g.neovide_cursor_trail_size = 1
-    -- vim.g.neovide_cursor_short_animation_length = 0.04
+    vim.g.neovide_cursor_short_animation_length = 0.06
 end
 
 local function apply_theme()
