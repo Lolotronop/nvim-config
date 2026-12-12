@@ -1,3 +1,5 @@
+vim.lsp.enable("lua_ls")
+
 vim.pack.add({
     "https://github.com/folke/lazydev.nvim",
 })

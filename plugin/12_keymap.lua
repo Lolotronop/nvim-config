@@ -27,7 +27,7 @@ end
 vim.keymap.set("n", "<M-l>", function() qf_jump("cnext", "cfirst") end, { desc = "Next [L]ist" })
 vim.keymap.set("n", "<M-h>", function() qf_jump("cprevious", "clast") end, { desc = "Previous [L]ist" })
 
-vim.keymap.set("n", "<leader>rr", function()
+vim.keymap.set("n", "<leader>nr", function()
     local buf = vim.api.nvim_get_current_buf()
     local name = vim.api.nvim_buf_get_name(buf)
     if name == "" then
