@@ -18,17 +18,22 @@ require("mini.files").setup({
     },
 })
 
+-- mini.files can leak C:// paths into buffer names (mini.nvim#2613).
+-- :restart restores those names before the explorer opens, so fix them
+-- regardless of the current filetype, before LSP sees the buffer.
+if vim.fn.has("win32") == 1 then
+    vim.api.nvim_create_autocmd("BufNew", {
+        group = vim.api.nvim_create_augroup("myconf_minifiles_paths", { clear = true }),
+        pattern = "[A-Za-z]://*",
+        callback = function(event)
+            local path = event.match:gsub("^(%a:)//+", "%1/")
+            vim.api.nvim_buf_set_name(event.buf, path)
+        end,
+    })
+end
+
 vim.keymap.set("n", "<leader>e", function()
-    local path = vim.api.nvim_buf_get_name(0)
-    if vim.fn.has("win32") then
-        -- make the drive letter lowercase
-        -- because for whatever reason, leaving it uppercase
-        -- causes mini.files to open the file a D:\\file indtead of D:\file
-        -- causing svelte lsp to fail
-        -- ugh
-        path = path:sub(1, 1):lower() .. path:sub(2)
-    end
-    MiniFiles.open(path)
+    MiniFiles.open(vim.api.nvim_buf_get_name(0))
 end, { desc = "[E]xplorer files" })
 
 vim.g.lolo_mini_loaded = false
