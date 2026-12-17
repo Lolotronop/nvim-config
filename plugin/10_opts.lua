@@ -3,6 +3,11 @@ vim.opt.softtabstop = 4
 vim.opt.shiftwidth = 4
 vim.opt.expandtab = true
 
+-- Ignore Super+Space if the Linux layout switch reaches terminal Neovim.
+if vim.fn.has("linux") == 1 and not vim.g.neovide then
+    vim.keymap.set("i", "<D-Space>", "<Nop>")
+end
+
 vim.o.scrolloff = 4
 
 vim.g.mapleader = " "
