@@ -1,19 +1,17 @@
-vim.pack.add({ 'https://github.com/dmtrKovalenko/fff.nvim' })
-
-vim.api.nvim_create_autocmd('PackChanged', {
-    callback = function(ev)
-        local name, kind = ev.data.spec.name, ev.data.kind
-        if name == 'fff.nvim' and (kind == 'install' or kind == 'update') then
-            if not ev.data.active then vim.cmd.packadd('fff.nvim') end
-            require('fff.download').download_or_build_binary()
-        end
-    end,
-})
-
-vim.g.fff = {
-    lazy_sync = true,
-    debug = { enabled = true, show_scores = true },
-}
+if #vim.fn.globpath(vim.o.packpath, 'pack/nixos/opt/fff-nixos', false, true) > 0 then
+    vim.cmd.packadd('fff-nixos')
+else
+    vim.api.nvim_create_autocmd('PackChanged', {
+        callback = function(ev)
+            local name, kind = ev.data.spec.name, ev.data.kind
+            if name == 'fff.nvim' and (kind == 'install' or kind == 'update') then
+                if not ev.data.active then vim.cmd.packadd('fff.nvim') end
+                require('fff.download').download_or_build_binary()
+            end
+        end,
+    })
+    vim.pack.add({ 'https://github.com/dmtrKovalenko/fff.nvim' })
+end
 
 vim.keymap.set('n', '<leader>sf', function() require('fff').find_files() end, { desc = '[S]earch [F]iles' })
 vim.keymap.set('n', '<leader>sg', function() require('fff').live_grep() end, { desc = '[S]earch current [W]ord' })
@@ -30,6 +28,8 @@ vim.keymap.set("v", "<leader>s", function()
 end, { desc = "Search for selected text with grep" })
 
 require('fff').setup({
+    lazy_sync = true,
+    -- debug = { enabled = true, show_scores = true },
     prompt = '> ',
     title = 'FFFiles',
     follow_symlinks = true,
