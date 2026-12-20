@@ -27,6 +27,7 @@ end
 local save = "<Cmd>silent! update | redraw<CR>"
 map_ru_ctrl("n", "ы", "s", save, { silent = true, desc = "Save" })
 map_ru_ctrl("i", "ы", "s", "<Esc>" .. save, { silent = true, desc = "Save and go to Normal mode" })
+map_ru_ctrl("i", "ц", "w", "<C-w>", { desc = "Delete previous word" })
 
 local up = { desc = "Centered half page up" }
 local down = { desc = "Centered half page down" }
@@ -37,7 +38,7 @@ for _, mode in ipairs({ "n", "v" }) do
     map_ru_ctrl(mode, "в", "d", "<C-d>zz", down)
 end
 
-vim.o.timeoutlen = 50
+vim.o.timeoutlen = 66
 vim.keymap.set("i", "jk", "<Esc>", { desc = "Faster exit" })
 vim.keymap.set("i", "Jk", "<Esc>", { desc = "Faster exit" })
 vim.keymap.set("i", "jK", "<Esc>", { desc = "Faster exit" })
