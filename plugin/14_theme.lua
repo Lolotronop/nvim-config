@@ -9,6 +9,7 @@ if vim.g.neovide then
 
     if jit.os == "Linux" then
         -- TODO: get a perfect fractional size for the laptop
+        vim.o.guifont = "IosevkaTerm Nerd Font:h13.44"
     end
 
     if jit.os == "Windows" then
