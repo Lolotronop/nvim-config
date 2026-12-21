@@ -84,17 +84,17 @@ local function load_blink()
             -- ["<C-space>"] = { "show", "show_documentation", "hide_documentation" },
             ["<C-p>"] = { "show", "show_documentation", "hide_documentation" },
             ["<C-e>"] = { "hide" },
-            -- ["<CR>"] = { function(cmp) return cmp.is_menu_visible() and cmp.accept() end, "fallback" },
-            -- ["<CR>"] = { "accept", "fallback" },
+            ["<CR>"] = { function(cmp) return cmp.is_menu_visible() and cmp.accept() end, "fallback" },
             ["<C-y>"] = { "select_and_accept" },
 
             ["<C-j>"] = { "show", "select_next", "fallback" },
             ["<C-k>"] = { "select_prev", "fallback" },
 
-            ["<C-b>"] = { "scroll_documentation_up", "fallback" },
-            ["<C-f>"] = { "scroll_documentation_down", "fallback" },
+            ["<C-b>"] = false, -- Reserved for the tmux-style prefix, including the default preset.
+            ["<C-Up>"] = { "scroll_documentation_up", "fallback" },
+            ["<C-Down>"] = { "scroll_documentation_down", "fallback" },
 
-            ["<C-l>"] = { "snippet_forward", "fallback" },
+            ["<C-l>"] = { "accept", "snippet_forward", "fallback" },
             ["<C-h>"] = { "snippet_backward", "fallback" },
         },
 

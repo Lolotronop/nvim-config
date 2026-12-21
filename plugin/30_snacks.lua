@@ -51,23 +51,6 @@ vim.keymap.set("n", "<leader>sd", Snacks.picker.diagnostics_buffer, { desc = "[S
 vim.keymap.set("n", "<leader>sD", Snacks.picker.diagnostics, { desc = "[S]earch [D]iagnostics all" })
 vim.keymap.set("n", "<leader>sr", Snacks.picker.resume, { desc = "[S]earch [R]esume" })
 
-
--- deprecated in favor of fff.nvim
--- vim.keymap.set("n", "<leader>sf", Snacks.picker.files, { desc = "[S]earch [F]iles" })
--- vim.keymap.set("n", "<leader>sw", Snacks.picker.grep_word, { desc = "[S]earch current [W]ord" })
--- vim.keymap.set("n", "<leader>sg", Snacks.picker.grep, { desc = "[S]earch by [G]rep" })
---
--- vim.keymap.set("v", "<leader>s", function()
---     vim.cmd('normal! "zy')
---     local selection = vim.fn.getreg("z")
---     selection = selection:gsub("\n+$", ""):gsub("^%s+", ""):gsub("%s+$", "")
---     Snacks.picker.grep()
---     vim.schedule(function()
---         vim.api.nvim_feedkeys(selection, "n", false)
---     end)
--- end, { desc = "Search for selected text with grep" })
-
-
 vim.keymap.set("n", "<leader>sp", function()
     local dirs = {}
 
@@ -116,20 +99,7 @@ vim.keymap.set("n", "gd", Snacks.picker.lsp_definitions)
 vim.keymap.set("n", "cs", Snacks.picker.spelling)
 
 vim.keymap.set("n", "<leader>l", function()
-    Snacks.lazygit.open({
-        -- theme = {
-        --     [241] = { fg = "Special" },
-        --     activeBorderColor = { fg = "MiniStatuslineModeNormal", bold = true },
-        --     cherryPickedCommitBgColor = { fg = "Identifier" },
-        --     cherryPickedCommitFgColor = { fg = "Function" },
-        --     defaultFgColor = { fg = "Normal" },
-        --     inactiveBorderColor = { fg = "FloatBorder" },
-        --     optionsTextColor = { fg = "Function" },
-        --     searchingActiveBorderColor = { fg = "MatchParen", bold = true },
-        --     selectedLineBgColor = { bg = "Visual" }, -- set to `default` to have no background colour
-        --     unstagedChangesColor = { fg = "DiagnosticError" },
-        -- },
-    })
+    Snacks.lazygit.open()
 end, { desc = "[L]azyGit" })
 
 local function get_shell()

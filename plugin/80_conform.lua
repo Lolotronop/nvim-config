@@ -19,6 +19,7 @@ local opts = {
         svelte     = { "biome" },
         css        = { "biome" },
         html       = { "biome" },
+        odin       = { "odinfmt" },
     },
 }
 

@@ -158,15 +158,16 @@ local function load_mini()
             { mode = { "n", "x" }, keys = '"' },
             { mode = { "i", "c" }, keys = "<C-r>" },
 
-            -- Window commands
+            -- Window commands and tmux-style tab/split mappings
             { mode = "n",          keys = "<C-w>" },
+            { mode = { "n", "x", "s", "i", "t" }, keys = "<C-b>" },
 
             -- `z` key
             { mode = { "n", "x" }, keys = "z" },
         },
 
         clues = {
-            -- Enhance this by adding descriptions for <Leader> mapping groups
+            { mode = { "n", "x" }, keys = "<Leader>c", desc = "New tab" },
             miniclue.gen_clues.square_brackets(),
             miniclue.gen_clues.builtin_completion(),
             miniclue.gen_clues.g(),
