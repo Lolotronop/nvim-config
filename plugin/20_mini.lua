@@ -7,6 +7,12 @@ require("mini.basics").setup()
 require("mini.icons").setup()
 MiniIcons.mock_nvim_web_devicons()
 
+vim.opt.sessionoptions = { "curdir", "tabpages", "winsize", "folds" }
+require("mini.sessions").setup({
+    file = "", -- Keep sessions out of project directories.
+    verbose = { write = false },
+})
+
 require("mini.files").setup({
     mappings = {
         go_in = "L",

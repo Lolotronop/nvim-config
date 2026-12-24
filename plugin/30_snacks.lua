@@ -51,6 +51,29 @@ vim.keymap.set("n", "<leader>sd", Snacks.picker.diagnostics_buffer, { desc = "[S
 vim.keymap.set("n", "<leader>sD", Snacks.picker.diagnostics, { desc = "[S]earch [D]iagnostics all" })
 vim.keymap.set("n", "<leader>sr", Snacks.picker.resume, { desc = "[S]earch [R]esume" })
 
+local function open_project(dir)
+    local name = vim.fn.sha256(dir) .. ".vim"
+    local path = vim.fs.joinpath(MiniSessions.config.directory, name)
+    if vim.fs.normalize(vim.v.this_session) == path then
+        return
+    end
+    if vim.fn.filereadable(path) == 1 then
+        return MiniSessions.read(name)
+    end
+
+    -- First visit: save the outgoing layout before starting a clean session.
+    if #vim.fn.getbufinfo({ bufmodified = 1, buflisted = 1 }) > 0 then
+        return vim.notify("Save modified buffers before switching projects", vim.log.levels.WARN)
+    end
+    if vim.v.this_session ~= "" then
+        MiniSessions.write()
+    end
+    vim.cmd("silent! %bwipeout!")
+    vim.cmd.cd(vim.fn.fnameescape(dir))
+    MiniSessions.write(name)
+    vim.cmd("edit .")
+end
+
 vim.keymap.set("n", "<leader>sp", function()
     local dirs = {}
 
@@ -83,13 +106,9 @@ vim.keymap.set("n", "<leader>sp", function()
         format = "file",
         confirm = function(picker, item)
             picker:close()
-            if not item then
-                return
+            if item then
+                vim.schedule(function() open_project(item.file) end)
             end
-
-            local dir = item.file or item.text
-            vim.cmd("cd " .. vim.fn.fnameescape(dir))
-            vim.cmd("edit .")
         end,
     })
 end, { desc = "[S]earch [P]roject dirs" })
