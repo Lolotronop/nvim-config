@@ -115,6 +115,8 @@ local function get_shell()
 end
 
 local shell = get_shell()
+local is_nu = shell == "nu.exe"
+local sidebar_cmd = is_nu and { shell, "-e", "$env.config.shell_integration.osc133 = true" } or shell
 
 ---@type snacks.terminal.Opts
 local termopts = {
@@ -126,26 +128,78 @@ local termopts = {
     },
 }
 
-vim.keymap.set("n", "<leader>th", function()
-    local termopts2 = vim.tbl_deep_extend("keep", termopts, { create = false })
-    local term = Snacks.terminal.get(shell, termopts2)
-    if term == nil then
-        return
+-- Keep one session even when tabs have different working directories.
+local sidebar
+local has_command, pending
+local function track_nu_prompt(buf)
+    has_command, pending = false, nil
+    vim.api.nvim_create_autocmd("TermRequest", {
+        buffer = buf,
+        callback = function(ev)
+            local marker = ev.data.sequence:match("^\27%]133;([BCD])")
+            if marker == "C" then
+                has_command = true
+            elseif pending and marker == "D" then
+                -- Command finished (or Ctrl-C cleared the input line).
+                pending.finished = true
+            elseif pending and pending.finished and marker == "B" then
+                -- Nushell has printed its next prompt and can accept input.
+                pending = nil
+                vim.api.nvim_chan_send(vim.bo[buf].channel, "\27[A\r")
+            end
+        end,
+    })
+end
+
+local function focus_sidebar()
+    if not sidebar or not sidebar:buf_valid() then
+        sidebar = Snacks.terminal.open(sidebar_cmd, termopts)
+        if is_nu then
+            track_nu_prompt(sidebar.buf)
+        end
+    else
+        sidebar:show():focus()
     end
-    term:hide()
+end
+
+vim.api.nvim_create_autocmd("TabEnter", {
+    callback = function()
+        if not sidebar or not sidebar:valid() or sidebar:on_current_tab() then
+            return
+        end
+        -- Neovim cannot move the last non-floating window out of a tab.
+        local tab = vim.api.nvim_win_get_tabpage(sidebar.win)
+        if vim.fn.winlayout(vim.api.nvim_tabpage_get_number(tab))[1] == "leaf" then
+            return
+        end
+        -- Move the existing split without taking focus from the destination tab.
+        vim.api.nvim_win_set_config(sidebar.win, {
+            split = "right",
+            win = -1,
+            width = vim.api.nvim_win_get_width(sidebar.win),
+        })
+    end,
+})
+
+vim.keymap.set("n", "<leader>th", function()
+    if sidebar and sidebar:valid() then
+        sidebar:hide()
+    end
 end, { desc = "[T]erminal [H]ide" })
 
 vim.keymap.set("n", "<leader>tk", function()
-    local termopts2 = vim.tbl_deep_extend("keep", termopts, { create = false })
-    local term = Snacks.terminal.get(shell, termopts2)
-    if term == nil then
-        return
+    if sidebar and sidebar:buf_valid() then
+        sidebar:close({ buf = true })
+        sidebar = nil
     end
-    term:close({ buf = true })
 end, { desc = "[T]erminal [K]ill" })
 
 vim.keymap.set("n", "<C-t>", function()
-    Snacks.terminal.focus(shell, termopts)
+    if sidebar and sidebar:valid() and vim.api.nvim_get_current_buf() == sidebar.buf then
+        sidebar:hide()
+    else
+        focus_sidebar()
+    end
 end, { desc = "Create/focus terminal" })
 
 vim.keymap.set("t", "<C-t>", function()
@@ -154,20 +208,33 @@ vim.keymap.set("t", "<C-t>", function()
 end, { desc = "Focus main window" })
 
 vim.keymap.set("n", "<leader>tr", function()
-    local term = Snacks.terminal.get(shell, termopts)
-    if term == nil then
+    if not sidebar or not sidebar:buf_valid() or (is_nu and not has_command) then
+        vim.notify("No command to rerun in the sidebar yet", vim.log.levels.INFO)
         return
     end
-
-    term:focus()
-    -- TODO: make ctrl-c work with nushell. it neesd a delay?
-    local keys = vim.api.nvim_replace_termcodes("<UP><CR>", true, false, true)
-    vim.api.nvim_feedkeys(keys, "t", false)
+    if not sidebar:valid() then
+        local editor = vim.api.nvim_get_current_win()
+        sidebar:show()
+        vim.api.nvim_set_current_win(editor)
+    end
+    local channel = vim.bo[sidebar.buf].channel
+    if not is_nu then
+        vim.api.nvim_chan_send(channel, "\27[A\r")
+        return
+    end
+    if pending then
+        return
+    end
+    local request = {}
+    pending = request
+    vim.api.nvim_chan_send(channel, "\3") -- interrupt or clear partial input
     vim.defer_fn(function()
-        ---@diagnostic disable-next-line: param-type-mismatch
-        pcall(vim.cmd, "wincmd h")
-    end, 0)
-end, { desc = "[T]erminal [R]re-run" })
+        if pending == request then
+            pending = nil
+            vim.notify("Nushell did not return to a prompt; rerun cancelled", vim.log.levels.WARN)
+        end
+    end, 5000)
+end, { desc = "[T]erminal [R]erun last command" })
 
 ---@type table<number, {token:lsp.ProgressToken, msg:string, done:boolean}[]>
 local progress = vim.defaulttable()
